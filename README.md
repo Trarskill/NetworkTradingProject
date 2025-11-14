@@ -1,4 +1,4 @@
-# NetworkTradingProject (Spring Boot + PostgreSQL + Docker)
+# NetworkTradingProject (Spring Boot + Spring Data JDBC)
 
 ---
 
@@ -46,7 +46,7 @@ or
 ```bash
 .\mvnw.cmd spring-boot:run
 ```
-If it does not start, read the comments in NetworkTradingMain.
+If it does not start, read the comments in java class - NetworkTradingMain.java.
 
 ## 🛑 How to Stop
 ```

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування Замовлення</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<nav class="top-panel">
+    <a href="/orders" class="nav-button">Назад до списку</a>
+</nav>
+
+<div class="container">
+    <h1>Редагувати замовлення #<span th:text="${order.id}"></span></h1>
+
+    <form th:action="@{/order/update/{id}(id=${order.id})}" th:object="${order}" method="post" class="form-box">
+
+        <label>Користувач:</label>
+        <select th:field="*{userId}" required>
+            <option th:each="usr : ${allUsers}" th:value="${usr.id}" th:text="${usr.email}"></option>
+        </select>
+
+        <label>Товар:</label>
+        <select th:field="*{productId}" required>
+            <option th:each="prod : ${allProducts}" th:value="${prod.id}" th:text="${prod.name}"></option>
+        </select>
+
+        <label>Кількість:</label>
+        <input type="number" th:field="*{quantity}" placeholder="Кількість" min="1" required />
+
+        <label>Статус:</label>
+        <input type="text" th:field="*{status}" placeholder="Статус" />
+
+        <button type="submit">Зберегти зміни</button>
+    </form>
+</div>
+</body>
+</html>

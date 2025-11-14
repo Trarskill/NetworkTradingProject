@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Користувачі - Торгова Мережа</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <style>
+        .message { padding: 10px; border-radius: 5px; margin-bottom: 15px; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    </style>
+</head>
+<body>
+
+<nav class="top-panel">
+    <a href="/" class="nav-button">Головна</a>
+    <a href="/products" class="nav-button">Товари</a>
+    <a href="/users" class="nav-button active">Користувачі</a>
+    <a href="/orders" class="nav-button">Замовлення</a>
+</nav>
+
+<div class="container">
+
+    <div th:if="${errorMessage}" class="message error">
+        <span th:text="${errorMessage}">Помилка!</span>
+    </div>
+    <div th:if="${successMessage}" class="message success">
+        <span th:text="${successMessage}">Успіх!</span>
+    </div>
+
+    <h1>Створити нового користувача</h1>
+    <form action="#" th:action="@{/add-user}" th:object="${newUser}" method="post" class="form-box">
+        <input type="text" th:field="*{firstName}" placeholder="Ім'я" required />
+        <input type="text" th:field="*{lastName}" placeholder="Прізвище" required />
+        <input type="email" th:field="*{email}" placeholder="Email" required />
+        <input type="password" th:field="*{passwordHash}" placeholder="Пароль" required />
+        <button type="submit">Додати</button>
+    </form>
+
+    <hr>
+
+    <h1>Список користувачів</h1>
+
+    <div th:if="${#lists.isEmpty(usersList)}">
+        <p>Інформація в таблиці відсутня.</p>
+    </div>
+
+    <table th:unless="${#lists.isEmpty(usersList)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ім'я</th>
+            <th>Прізвище</th>
+            <th>Email</th>
+            <th class="actions-column">Дії</th> </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${usersList}">
+            <td th:text="${user.id}">1</td>
+            <td th:text="${user.firstName}">Ім'я</td>
+            <td th:text="${user.lastName}">Прізвище</td>
+            <td th:text="${user.email}">user@example.com</td>
+            <td class="actions-column">
+                <a th:href="@{/user/edit/{id}(id=${user.id})}" class="edit-button">Редагувати</a>
+
+                <form th:action="@{/user/delete/{id}(id=${user.id})}" method="post" style="display:inline;"
+                      onsubmit="return confirm('Ви впевнені, що хочете видалити користувача? У нього можуть бути замовлення.');">
+                    <button type="submit" class="delete-button">Видалити</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

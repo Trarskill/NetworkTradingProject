@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування Користувача</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<nav class="top-panel">
+    <a href="/users" class="nav-button">Назад до списку</a>
+</nav>
+
+<div class="container">
+    <h1>Редагувати користувача</h1>
+    <form th:action="@{/user/update/{id}(id=${user.id})}" th:object="${user}" method="post" class="form-box">
+        <input type="text" th:field="*{firstName}" placeholder="Ім'я" required />
+        <input type="text" th:field="*{lastName}" placeholder="Прізвище" required />
+        <input type="email" th:field="*{email}" placeholder="Email" required />
+        <input type="text" th:field="*{passwordHash}" placeholder="Пароль" required />
+        <button type="submit">Зберегти зміни</button>
+    </form>
+</div>
+</body>
+</html>

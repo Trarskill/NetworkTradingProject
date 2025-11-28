@@ -1,8 +1,8 @@
 package com.example.networktrading.initializator;
 
-import com.example.networktrading.Product;
+import com.example.networktrading.models.Product;
 import com.example.networktrading.repositories.ProductRepository;
-import com.example.networktrading.User;
+import com.example.networktrading.models.User;
 import com.example.networktrading.repositories.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

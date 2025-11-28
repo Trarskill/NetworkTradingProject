@@ -1,7 +1,7 @@
 package com.example.networktrading.repositories;
 
-import com.example.networktrading.Order;
-import com.example.networktrading.User;
+import com.example.networktrading.models.Order;
+import com.example.networktrading.models.User;
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;

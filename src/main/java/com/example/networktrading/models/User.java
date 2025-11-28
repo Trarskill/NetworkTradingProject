@@ -1,4 +1,4 @@
-package com.example.networktrading;
+package com.example.networktrading.models;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;

@@ -1,6 +1,6 @@
 package com.example.networktrading.repositories;
 
-import com.example.networktrading.Order;
+import com.example.networktrading.models.Order;
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
@@ -9,7 +9,7 @@ import java.util.List;
 
 @Repository
 public interface OrderRepository extends CrudRepository<Order, Long> {
-
+    // SELECT * -
     @Query("SELECT * FROM orders WHERE user_id = :userId")
     List<Order> findByUserId(@Param("userId") Long userId);
 

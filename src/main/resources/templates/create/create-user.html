@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати користувача</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="top-panel">
+    <a th:href="@{/users}" class="nav-button">⬅️ Назад до списку</a>
+</div>
+
+<div class="container">
+    <div th:if="${errorMessage}"
+         style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        ⚠️ <span th:text="${errorMessage}"></span>
+    </div>
+    <h1>Новий користувач</h1>
+
+    <form th:action="@{/add-user}" th:object="${newUser}" method="post" class="form-box">
+        <input type="text" th:field="*{firstName}" placeholder="Ім'я" required>
+        <input type="text" th:field="*{lastName}" placeholder="Прізвище" required>
+        <input type="email" th:field="*{email}" placeholder="Email (login)" required>
+        <input type="password" th:field="*{passwordHash}" placeholder="Пароль" required>
+        <hr style="width: 100%; border: 0;">
+
+        <button type="submit">Створити користувача</button>
+    </form>
+</div>
+
+</body>
+</html>

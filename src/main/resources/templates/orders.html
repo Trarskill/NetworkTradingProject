@@ -1,14 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"> <head>
 <head>
     <meta charset="UTF-8">
     <title>Замовлення - Торгова Мережа</title>
     <link rel="stylesheet" th:href="@{/css/style.css}" />
-    <style>
-        .message { padding: 10px; border-radius: 5px; margin-bottom: 15px; }
-        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-    </style>
 </head>
 <body>
 
@@ -20,44 +15,10 @@
 </nav>
 
 <div class="container">
-
-    <div th:if="${errorMessage}" class="message error">
-        <span th:text="${errorMessage}">Помилка!</span>
-    </div>
-    <div th:if="${successMessage}" class="message success">
-        <span th:text="${successMessage}">Успіх!</span>
-    </div>
-
-    <h1>Створити нове замовлення</h1>
-
-    <form th:action="@{/add-order}" th:object="${newOrderForm}" method="post" class="form-box">
-
-        <select th:field="*{userId}" required>
-            <option value="">-- Оберіть користувача --</option>
-            <option th:each="usr : ${allUsers}"
-                    th:value="${usr.id}"
-                    th:text="${usr.email}">
-                user@example.com
-            </option>
-        </select>
-
-        <select th:field="*{productId}" required>
-            <option value="">-- Оберіть товар --</option>
-            <option th:each="prod : ${allProducts}"
-                    th:value="${prod.id}"
-                    th:text="${prod.name + ' (' + prod.stockQuantity + ' шт.)'}">
-                Назва Товару (Кількість)
-            </option>
-        </select>
-
-        <input type="number" th:field="*{quantity}" placeholder="Кількість" required min="1" />
-
-        <button type="submit">Додати</button>
-    </form>
-
-    <hr>
-
     <h1>Список замовлень</h1>
+
+    <div th:if="${successMessage}" style="color: #28a745; margin-bottom: 10px;" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" style="color: #dc3545; margin-bottom: 10px;" th:text="${errorMessage}"></div>
 
     <div th:if="${#lists.isEmpty(ordersList)}">
         <p>Замовлення відсутні.</p>
@@ -66,13 +27,13 @@
     <table th:unless="${#lists.isEmpty(ordersList)}">
         <thead>
         <tr>
-            <th>ID</th>
+            <th style="width: 50px;">ID</th>
             <th>Користувач</th>
             <th>Товар</th>
             <th>Кількість</th>
             <th>Заг. Ціна</th>
             <th>Статус</th>
-            <th class="actions-column">Дії</th>
+            <th class="actions-column" sec:authorize="hasRole('ADMIN')">Дії</th>
         </tr>
         </thead>
         <tbody>
@@ -85,18 +46,23 @@
             <td th:text="${order.quantity}"></td>
             <td th:text="${order.totalPrice}"></td>
             <td th:text="${order.status}"></td>
-            <td class="actions-column">
-                <a th:href="@{/order/edit/{id}(id=${order.id})}" class="edit-button">Редагувати</a>
+
+            <td class="actions-column" sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/order/edit/{id}(id=${order.id})}" class="edit-button"
+                   title="Редагувати">✏️</a>
 
                 <form th:action="@{/order/delete/{id}(id=${order.id})}" method="post" style="display:inline;"
                       onsubmit="return confirm('Ви впевнені?');">
-                    <button type="submit" class="delete-button">Видалити</button>
+                    <button type="submit" class="delete-button">🗑</button>
                 </form>
             </td>
         </tr>
         </tbody>
     </table>
 
+    <div style="text-align: right;" sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/order/new}" class="btn-add-primary">➕ Додати замовлення</a>
+    </div>
 </div>
 </body>
 </html>

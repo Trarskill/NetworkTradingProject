@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Створити замовлення</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="top-panel">
+    <a th:href="@{/orders}" class="nav-button">⬅️ Назад до списку</a>
+</div>
+
+<div class="container">
+
+    <div th:if="${errorMessage}"
+         style="color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        ⚠️ <span th:text="${errorMessage}"></span>
+    </div>
+    <h1>Нове замовлення</h1>
+
+    <form th:action="@{/add-order}" th:object="${newOrderForm}" method="post" class="form-box">
+
+        <select th:field="*{userId}" required>
+            <option value="" disabled selected>-- Оберіть користувача --</option>
+            <option th:each="u : ${allUsers}"
+                    th:value="${u.id}"
+                    th:text="${u.email} + ' (' + ${u.firstName} + ' ' + ${u.lastName} + ')'">
+            </option>
+        </select>
+        <select th:field="*{productId}" required>
+            <option value="" disabled selected>-- Оберіть товар --</option>
+            <option th:each="p : ${allProducts}"
+                    th:value="${p.id}"
+                    th:text="${p.name} + ' — ' + ${p.price} + ' грн (на складі: ' + ${p.stockQuantity} + ')'">
+            </option>
+        </select>
+        <input type="number" th:field="*{quantity}" min="1" value="1" placeholder="Кількість" required>
+        <hr style="width: 100%; border: 0;">
+
+        <button type="submit">Оформити замовлення</button>
+    </form>
+</div>
+
+</body>
+</html>

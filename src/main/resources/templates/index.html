@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Головна - Торгова Мережа</title>
@@ -8,13 +8,26 @@
 <body>
 
 <nav class="top-panel">
-    <a href="/" class="nav-button active">Головна</a> <a href="/products" class="nav-button">Товари</a> <a href="/users" class="nav-button">Користувачі</a>
-    <a href="/orders" class="nav-button">Замовлення</a>
+    <a href="/" class="nav-button active" >Головна</a>
+    <a href="/products" class="nav-button" sec:authorize="hasAnyRole('USER', 'ADMIN')">Товари</a>
+    <a href="/users" class="nav-button" sec:authorize="hasAnyRole('USER', 'ADMIN')">Користувачі</a>
+    <a href="/orders" class="nav-button" sec:authorize="hasAnyRole('USER', 'ADMIN')">Замовлення</a>
 </nav>
 
 <div class="container">
     <h1>Ласкаво просимо до Торгової Мережі!</h1>
-    <p>Це головна сторінка проекту. Використовуйте навігацію, щоб переглядати дані.</p>
+    <p>Це головна сторінка проекту. Авторизуйтель, щоб переглядати дані.</p>
+    <div>
+        <a sec:authorize="isAnonymous()" th:href="@{/login}" class="nav-button" style="background-color: #28a745; color: white;">Вхід</a>
+
+        <span sec:authorize="isAuthenticated()" style="margin-right: 10px; font-weight: bold; color: white;">
+            Вітаю, <span sec:authentication="name">User</span>!
+        </span>
+
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="nav-button" style="background-color: #dc3545; color: white; border: none; cursor: pointer;">Вихід</button>
+        </form>
+    </div>
 </div>
 
 </body>

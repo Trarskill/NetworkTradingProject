@@ -1,4 +1,4 @@
-package NetworkTradingProject;
+package com.example.networktrading;
 
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.test.context.junit.jupiter.SpringExtension;

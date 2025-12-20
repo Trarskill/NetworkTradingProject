@@ -25,12 +25,15 @@ public class ProductController {
     public String showProductsPage(Model model) {
         // Передаємо список товарів у HTML-шаблон
         model.addAttribute("productsList", productService.getAllProducts());
-
-        // Створюємо порожній продукт для форми "додавання товару"
-        model.addAttribute("newProduct", new Product());
-        return "products"; // Повертаємо шаблон products.html
+        return "products";
     }
 
+    // Відкриває сторінку створення
+    @GetMapping("/product/new")
+    public String showCreateProductPage(Model model) {
+        model.addAttribute("newProduct", new Product());
+        return "create/create-product";
+    }
     // Додавання нового товару
     @PostMapping("/add-product")
     public String addProduct(@ModelAttribute Product newProduct) {

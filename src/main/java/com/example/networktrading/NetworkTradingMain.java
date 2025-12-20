@@ -30,5 +30,4 @@ public class NetworkTradingMain {
     public String showHomePage() {
         return "index";
     }
-
 }

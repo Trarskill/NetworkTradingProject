@@ -115,7 +115,6 @@ table tbody tr:nth-child(even) {
     flex-shrink: 0;
 }
 
-
 .delete-button {
     padding: 5px 10px;
     background-color: #dc3545;
@@ -145,4 +144,20 @@ table tbody tr:nth-child(even) {
 .edit-button:hover {
     background-color: #e0a800;
     color: #212529;
+}
+
+.btn-add-primary {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: background 0.2s;
+}
+.btn-add-primary:hover {
+    background-color: #218838;
 }

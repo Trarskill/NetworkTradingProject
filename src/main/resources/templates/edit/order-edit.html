@@ -1,38 +1,39 @@
 <!DOCTYPE html>
-<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Редагування Замовлення</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <title>Редагувати замовлення</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<nav class="top-panel">
-    <a href="/orders" class="nav-button">Назад до списку</a>
-</nav>
+
+<div class="top-panel">
+    <a th:href="@{/orders}" class="nav-button">⬅️ Назад до списку</a>
+</div>
 
 <div class="container">
     <h1>Редагувати замовлення #<span th:text="${order.id}"></span></h1>
 
     <form th:action="@{/order/update/{id}(id=${order.id})}" th:object="${order}" method="post" class="form-box">
-
-        <label>Користувач:</label>
         <select th:field="*{userId}" required>
-            <option th:each="usr : ${allUsers}" th:value="${usr.id}" th:text="${usr.email}"></option>
+            <option value="" disabled>Оберіть користувача</option>
+            <option th:each="u : ${allUsers}"
+                    th:value="${u.id}"
+                    th:text="${u.email} + ' (' + ${u.firstName} + ')'"></option>
         </select>
-
-        <label>Товар:</label>
         <select th:field="*{productId}" required>
-            <option th:each="prod : ${allProducts}" th:value="${prod.id}" th:text="${prod.name}"></option>
+            <option value="" disabled>Оберіть товар</option>
+            <option th:each="p : ${allProducts}"
+                    th:value="${p.id}"
+                    th:text="${p.name} + ' (' + ${p.price} + ' грн)'"></option>
         </select>
-
-        <label>Кількість:</label>
-        <input type="number" th:field="*{quantity}" placeholder="Кількість" min="1" required />
-
-        <label>Статус:</label>
-        <input type="text" th:field="*{status}" placeholder="Статус" />
+        <input type="number" th:field="*{quantity}" min="1" placeholder="Кількість" required>
+        <input type="text" th:field="*{status}" placeholder="Статус замовлення (напр. В обробці)">
+        <hr style="width: 100%; border: 0;">
 
         <button type="submit">Зберегти зміни</button>
     </form>
 </div>
+
 </body>
 </html>

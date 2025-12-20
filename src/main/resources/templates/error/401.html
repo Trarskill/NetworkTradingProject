@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>401 - Потрібна авторизація</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container" style="text-align: center; margin-top: 50px;">
+    <h1 style="color: #5bc0de; font-size: 80px;">401</h1>
+    <h2>Ви не авторизовані</h2>
+    <p>Будь ласка, увійдіть у систему, щоб продовжити.</p>
+    <br>
+    <a th:href="@{/login}" class="button">Увійти</a>
+</div>
+</body>
+</html>

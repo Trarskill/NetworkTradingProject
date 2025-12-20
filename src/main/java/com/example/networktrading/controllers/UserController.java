@@ -23,27 +23,31 @@ public class UserController {
     @GetMapping("/users")
     public String showUsersPage(Model model) {
         model.addAttribute("usersList", userService.getAllUsers());
+        return "users";
+    }
 
+    @GetMapping("/user/new")
+    public String showCreateUserPage(Model model) {
         if (!model.containsAttribute("newUser")) {
             model.addAttribute("newUser", new User());
         }
-
-        return "users";
+        return "create/create-user";
     }
 
     // --- ДОДАВАННЯ НОВОГО КОРИСТУВАЧА ---
     @PostMapping("/add-user")
-    public String addUser(@ModelAttribute("newUser") User newUser, RedirectAttributes redirectAttributes) {
+    public String addUser(@ModelAttribute("newUser") User newUser, Model model, RedirectAttributes redirectAttributes) {
         // Викликаємо сервіс і отримуємо результат
         String result = userService.createUser(newUser);
 
+        // Якщо пошта зайнята то повертаємо помилку
         if (result.startsWith("Error")) {
-            redirectAttributes.addFlashAttribute("errorMessage", result.replace("Error: ", ""));
-            redirectAttributes.addFlashAttribute("newUser", newUser); // Повертаємо дані
-        } else {
-            redirectAttributes.addFlashAttribute("successMessage", "Користувача '" + newUser.getEmail() + "' успішно створено.");
+            model.addAttribute("errorMessage", result.replace("Error: ", ""));
+            return "create/create-user";
         }
 
+        // Якщо успіх
+        redirectAttributes.addFlashAttribute("successMessage", "Користувача '" + newUser.getEmail() + "' успішно створено.");
         return "redirect:/users";
     }
 
@@ -69,8 +73,18 @@ public class UserController {
 
     // --- ОНОВЛЕННЯ ДАНИХ КОРИСТУВАЧА ---
     @PostMapping("/user/update/{id}")
-    public String updateUser(@PathVariable("id") Long id, @ModelAttribute User user) {
-        userService.updateUser(id, user);
+    public String updateUser(@PathVariable("id") Long id, @ModelAttribute User user, Model model, RedirectAttributes redirectAttributes) {
+        // Викликаємо сервіс
+        String result = userService.updateUser(id, user);
+        // Якщо помилка
+        if (result.startsWith("Error")) {
+            // Передаємо текст помилки
+            model.addAttribute("errorMessage", result.replace("Error: ", ""));
+            user.setId(id);
+            return "edit/user-edit";
+        }
+        // Якщо пуспіх
+        redirectAttributes.addFlashAttribute("successMessage", "Дані користувача оновлено.");
         return "redirect:/users";
     }
 }

@@ -40,12 +40,21 @@ public class OrderController {
         model.addAttribute("allProducts", productService.getAllProducts());
         model.addAttribute("allUsers", userService.getAllUsers());
 
+        return "orders";
+    }
+
+    @GetMapping("/order/new")
+    public String showCreateOrderPage(Model model) {
         // Якщо форма ще не існує — створюємо нову порожню
         if (!model.containsAttribute("newOrderForm")) {
             model.addAttribute("newOrderForm", new Order());
         }
 
-        return "orders"; // Повертаємо HTML-шаблон "orders.html"
+        // Потрібні списки для <select>
+        model.addAttribute("allProducts", productService.getAllProducts());
+        model.addAttribute("allUsers", userService.getAllUsers());
+
+        return "create/create-orders";
     }
 
     // Обробка створення нового замовлення

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>404 - Сторінку не знайдено</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container" style="text-align: center; margin-top: 50px;">
+    <h1 style="color: #d9534f; font-size: 80px;">404</h1>
+    <h2>Упс! Сторінку не знайдено.</h2>
+    <p>Схоже, ви намагаєтесь потрапити туди, чого не існує.</p>
+    <br>
+    <a th:href="@{/}" class="button">Повернутися на головну</a>
+</div>
+</body>
+</html>

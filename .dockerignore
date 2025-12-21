@@ -1,0 +1,10 @@
+.git
+.idea
+target
+*.iml
+.env
+Dockerfile
+docker-compose.yaml
+mvnw
+mvnw.cmd
+.mvn

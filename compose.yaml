@@ -1,40 +1,42 @@
-
 services:
-  postgres:
-    image: postgres
-    container_name: postgresSQL
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: network-trading-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
-      TZ: 'UTC'
-      PGTZ: 'UTC'
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data_1:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - trading-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user -d mydb"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
-  pgadmin:
-    image: dpage/pgadmin4:latest
-    container_name: postgres_pgadmin
-    restart: unless-stopped
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@localhost.com
-      PGADMIN_DEFAULT_PASSWORD: admin
+  app:
+    build: .
+    container_name: network-trading-app
     ports:
-      - "5050:5050"
-    volumes:
-      - pgadmin_data:/var/lib/pgadmin4
+      - "8080:8080"
     depends_on:
-      - postgres
+      postgres-db:
+        condition: service_healthy
+    environment:
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/${DB_NAME}
+    networks:
+      - trading-network
+    restart: on-failure
 
 volumes:
-  postgres_data_1:
-  pgadmin_data:
+  postgres_data:
 
+networks:
+  trading-network:
